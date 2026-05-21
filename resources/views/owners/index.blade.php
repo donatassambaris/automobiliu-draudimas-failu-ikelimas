@@ -12,6 +12,14 @@
 
     <h1 class="mb-4">Automobilių savininkai</h1>
 
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
+
+        <button class="btn btn-secondary mb-3">
+            Logout
+        </button>
+    </form>
+
     <a href="{{ route('owners.create') }}" class="btn btn-primary mb-3">
         Pridėti savininką
     </a>
