@@ -1,17 +1,30 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Session;
 use App\Http\Controllers\OwnerController;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect('/login');
 });
 
 Route::get('/dashboard', function () {
     return redirect('/owners');
 })->middleware(['auth'])->name('dashboard');
 
-Route::middleware(['auth'])->group(function () {
+Route::get('/lang/{locale}', function ($locale) {
+
+    if (in_array($locale, ['en', 'lt'])) {
+
+        Session::put('locale', $locale);
+
+    }
+
+    return redirect()->back();
+
+});
+
+Route::middleware(['auth', 'locale'])->group(function () {
 
     Route::get('/owners', [OwnerController::class, 'index'])
         ->name('owners.index');
