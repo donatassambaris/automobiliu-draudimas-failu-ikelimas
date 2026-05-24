@@ -1,25 +1,107 @@
 <!doctype html>
 <html>
 <head>
-    <title>Pridėti savininką</title>
+    <title>{{ __('messages.add_owner') }}</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body>
+
 <div class="container mt-5">
-    <h1>Pridėti savininką</h1>
+
+    <h1 class="mb-4">{{ __('messages.add_owner') }}</h1>
 
     <form action="{{ route('owners.store') }}" method="POST">
+
         @csrf
 
-        <input class="form-control mb-2" type="text" name="name" placeholder="Vardas">
-        <input class="form-control mb-2" type="text" name="surname" placeholder="Pavardė">
-        <input class="form-control mb-2" type="text" name="phone" placeholder="Telefonas">
-        <input class="form-control mb-2" type="email" name="email" placeholder="Email">
-        <input class="form-control mb-2" type="text" name="address" placeholder="Adresas">
+        <input
+            class="form-control mb-1 @error('name') is-invalid @enderror"
+            type="text"
+            name="name"
+            value="{{ old('name') }}"
+            placeholder="{{ __('messages.name') }}"
+        >
 
-        <button class="btn btn-success">Išsaugoti</button>
-        <a href="{{ route('owners.index') }}" class="btn btn-secondary">Atgal</a>
+        @error('name')
+        <div class="text-danger mb-2">
+            {{ $message }}
+        </div>
+        @enderror
+
+
+        <input
+            class="form-control mb-1 @error('surname') is-invalid @enderror"
+            type="text"
+            name="surname"
+            value="{{ old('surname') }}"
+            placeholder="{{ __('messages.surname') }}"
+        >
+
+        @error('surname')
+        <div class="text-danger mb-2">
+            {{ $message }}
+        </div>
+        @enderror
+
+
+        <input
+            class="form-control mb-1 @error('phone') is-invalid @enderror"
+            type="text"
+            name="phone"
+            value="{{ old('phone') }}"
+            placeholder="{{ __('messages.phone') }}"
+        >
+
+        @error('phone')
+        <div class="text-danger mb-2">
+            {{ $message }}
+        </div>
+        @enderror
+
+
+        <input
+            class="form-control mb-1 @error('email') is-invalid @enderror"
+            type="email"
+            name="email"
+            value="{{ old('email') }}"
+            placeholder="{{ __('messages.email') }}"
+        >
+
+        @error('email')
+        <div class="text-danger mb-2">
+            {{ $message }}
+        </div>
+        @enderror
+
+
+        <input
+            class="form-control mb-1 @error('address') is-invalid @enderror"
+            type="text"
+            name="address"
+            value="{{ old('address') }}"
+            placeholder="{{ __('messages.address') }}"
+        >
+
+        @error('address')
+        <div class="text-danger mb-3">
+            {{ $message }}
+        </div>
+        @enderror
+
+
+        <button class="btn btn-success">
+            {{ __('messages.save') }}
+        </button>
+
+        <a href="{{ route('owners.index') }}" class="btn btn-secondary">
+            {{ __('messages.back') }}
+        </a>
+
     </form>
+
 </div>
+
 </body>
 </html>

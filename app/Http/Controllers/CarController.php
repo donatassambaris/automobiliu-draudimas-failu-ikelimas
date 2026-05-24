@@ -28,7 +28,29 @@ class CarController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'reg_number' => 'required|regex:/^[A-Z]{3}[0-9]{3}$/',
+            'brand' => 'required|min:2|max:50',
+            'model' => 'required|min:1|max:50',
+            'owner_id' => 'required|exists:owners,id',
+        ], [
+            'reg_number.required' => __('messages.required'),
+            'reg_number.regex' => __('messages.reg_validation'),
+
+            'brand.required' => __('messages.required'),
+            'brand.min' => __('messages.min'),
+            'brand.max' => __('messages.max'),
+
+            'model.required' => __('messages.required'),
+            'model.min' => __('messages.min'),
+            'model.max' => __('messages.max'),
+
+            'owner_id.required' => __('messages.required'),
+        ]);
+
+        Car::create($request->all());
+
+        return redirect()->route('owners.index');
     }
 
     /**
@@ -52,7 +74,29 @@ class CarController extends Controller
      */
     public function update(Request $request, Car $car)
     {
-        //
+        $request->validate([
+            'reg_number' => 'required|regex:/^[A-Z]{3}[0-9]{3}$/',
+            'brand' => 'required|min:2|max:50',
+            'model' => 'required|min:1|max:50',
+            'owner_id' => 'required|exists:owners,id',
+        ], [
+            'reg_number.required' => __('messages.required'),
+            'reg_number.regex' => __('messages.reg_validation'),
+
+            'brand.required' => __('messages.required'),
+            'brand.min' => __('messages.min'),
+            'brand.max' => __('messages.max'),
+
+            'model.required' => __('messages.required'),
+            'model.min' => __('messages.min'),
+            'model.max' => __('messages.max'),
+
+            'owner_id.required' => __('messages.required'),
+        ]);
+
+        $car->update($request->all());
+
+        return redirect()->route('owners.index');
     }
 
     /**
