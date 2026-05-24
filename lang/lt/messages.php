@@ -36,4 +36,13 @@ return [
 
     'reg_validation' => 'Valstybinis numeris turi būti formato ABC123.',
 
+    'edit_car' => 'Redaguoti automobilį',
+    'reg_number' => 'Valstybinis numeris',
+    'brand' => 'Markė',
+    'model' => 'Modelis',
+    'photos' => 'Nuotraukos',
+    'current_photos' => 'Esamos nuotraukos',
+    'delete_photo' => 'Ištrinti nuotrauką',
+    'photo_hint' => 'Pasirinkite vieną arba daugiau nuotraukų.',
+
 ];

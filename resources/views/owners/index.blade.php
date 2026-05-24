@@ -67,13 +67,17 @@
 
                 <td>
                     @foreach($owner->cars as $car)
-                        <div class="mb-2">
+                        <div class="mb-3">
                             <strong>{{ $car->brand }}</strong>
                             {{ $car->model }}
-
                             <span class="badge bg-secondary">
                                 {{ $car->reg_number }}
                             </span>
+                            <br>
+                            <a href="{{ route('cars.edit', $car->id) }}"
+                               class="btn btn-sm btn-outline-warning mt-2">
+                                Redaguoti automobilį
+                            </a>
                         </div>
                     @endforeach
                 </td>

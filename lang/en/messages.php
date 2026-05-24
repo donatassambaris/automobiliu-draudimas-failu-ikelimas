@@ -36,4 +36,12 @@ return [
 
     'reg_validation' => 'Car plate must match ABC123 format.',
 
+    'edit_car' => 'Edit Car',
+    'reg_number' => 'Registration Number',
+    'brand' => 'Brand',
+    'model' => 'Model',
+    'photos' => 'Photos',
+    'current_photos' => 'Current Photos',
+    'delete_photo' => 'Delete Photo',
+    'photo_hint' => 'Select one or more photos.',
 ];
